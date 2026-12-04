@@ -116,32 +116,34 @@ for (name, score) in scoreOf {
 
 // 次の行はコメントのままにしてあります。単元2（Optional）で外します
 // print(scoreOf["電子太郎"])
-
 // MARK: - 演習
 
-// 演習1: 60点以上だった人の名前を、names の並び順のまま passers に集めてください
-//        0..<names.count で回して、if で選びます
-
 var passers: [String] = []
-// ここに書く
-
+for i in 0..<names.count {
+    if scores[i] >= passingScore { // または scores[i] >= 60
+        passers.append(names[i])
+    }
+}
 check("演習1 合格者は4名", passers.count == 4)
 check("演習1 並び順は names のまま", passers == ["電子太郎", "山田一郎", "佐藤みなみ", "グエン・アン"])
 
 // 演習2: scoreOf を for-in で回して、80点以上の人数を highScorers に入れてください
-
 var highScorers = 0
-// ここに書く
-
+for (_, score) in scoreOf {
+    if score >= 80 {
+        highScorers += 1
+    }
+}
 check("演習2 80点以上は2名", highScorers == 2)
 
 // 演習3: scores の合計を total に、平均を average に入れてください
-//        average は Double です。Int のまま割ると小数点以下が消えます
-
+// average は Double です。Int のまま割ると小数点以下が消えます
 var total = 0
 var average = 0.0
-// ここに書く
-
+for score in scores {
+    total += score
+}
+average = Double(total) / Double(scores.count)
 check("演習3 合計は360", total == 360)
 check("演習3 平均は72.0", average == 72.0)
 
